@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { SpecimenKind } from "~/three/specimens";
+
 type Entry = {
   title: string;
   desc: string;
@@ -6,31 +8,37 @@ type Entry = {
   href?: string;
 };
 
-const selected: Entry[] = [
+/** `model` is the small 3D piece beside the row; see three/specimens. */
+const selected: (Entry & { model: SpecimenKind })[] = [
   {
     title: "Liftag",
+    model: "stack",
     desc: "Gym workout tracking. Scan the QR code on any machine and the exercise is already loaded — log sets, finish, and the workout syncs to Strava. React Native app, AdonisJS API, Nuxt dashboard for gym owners.",
     tags: ["Expo", "AdonisJS", "PostgreSQL", "Nuxt"],
   },
   {
     title: "HozzaCloud",
+    model: "cabinet",
     desc: "My own file storage — upload, organise and share files from anywhere, without handing them to somebody else's cloud.",
     tags: ["Nuxt", "TypeScript", "Self-hosted"],
     href: "https://cloud.hozza.dev",
   },
   {
     title: "Shufflescape",
+    model: "shuffle",
     desc: "Website and course platform for the first shuffle dance school in Bratislava — four levels of classes, schedules and online sign-up, in Slovak and English.",
     tags: ["Nuxt", "Tailwind CSS", "i18n", "Vercel"],
     href: "https://shufflescape.com",
   },
   {
     title: "CardioElite",
+    model: "artery",
     desc: "Cardiology platform for cardiovascular risk assessment and personalised lipid-lowering therapy recommendations.",
     tags: ["TypeScript", "Nuxt", "AdonisJS"],
   },
   {
     title: "OVB",
+    model: "monorepo",
     desc: "Web and mobile apps for financial institutions, built and maintained inside a TypeScript monorepo.",
     tags: ["Nuxt", "AdonisJS", "Expo", "LangChain", "Monorepo"],
   },
@@ -63,6 +71,12 @@ const archive: Entry[] = [
     tags: ["Nuxt", "Web3", "Cloudflare"],
   },
 ];
+
+const listEl = useTemplateRef<HTMLElement>("listEl");
+const { failed, run } = useSpecimens(
+  listEl,
+  selected.map((entry) => entry.model),
+);
 </script>
 
 <template>
@@ -71,8 +85,8 @@ const archive: Entry[] = [
       Selected work
     </SectionHead>
 
-    <ul>
-      <li v-for="entry in selected" :key="entry.title" v-reveal>
+    <ul ref="listEl">
+      <li v-for="(entry, i) in selected" :key="entry.title" v-reveal>
         <component
           :is="entry.href ? 'a' : 'div'"
           v-bind="
@@ -84,8 +98,12 @@ const archive: Entry[] = [
                 }
               : {}
           "
-          class="row border-rule grid gap-x-10 gap-y-2 border-b py-6 no-underline sm:py-7 lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_minmax(0,12rem)] lg:items-baseline"
+          class="row border-rule grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-6 gap-y-2 border-b py-6 no-underline lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_8rem] lg:gap-x-10 lg:py-4"
           :class="entry.href ? 'row--link' : ''"
+          @pointerenter="run(i)"
+          @pointerleave="run(-1)"
+          @focus="run(i)"
+          @blur="run(-1)"
         >
           <h3 class="text-[1.5rem] leading-tight sm:text-[1.75rem]">
             <span class="row-title">{{ entry.title }}</span>
@@ -94,13 +112,20 @@ const archive: Entry[] = [
             >
           </h3>
 
-          <p class="text-fg2 leading-[1.6]">{{ entry.desc }}</p>
+          <canvas
+            v-if="!failed"
+            class="aspect-square w-full lg:order-last"
+            aria-hidden="true"
+          />
 
-          <p
-            class="font-meta text-fg3 text-[0.78125rem] leading-[1.55] tracking-wide text-balance"
-          >
-            {{ tagList(entry.tags) }}
-          </p>
+          <div class="col-span-2 lg:col-span-1">
+            <p class="text-fg2 leading-[1.6]">{{ entry.desc }}</p>
+            <p
+              class="font-meta text-fg3 mt-2 text-[0.78125rem] leading-[1.55] tracking-wide text-balance"
+            >
+              {{ tagList(entry.tags) }}
+            </p>
+          </div>
         </component>
       </li>
     </ul>

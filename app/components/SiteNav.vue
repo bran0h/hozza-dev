@@ -31,8 +31,9 @@ onMounted(() => {
 <template>
   <header
     :class="[
-      'bg-bg/92 sticky top-0 z-100 border-b backdrop-blur-sm transition-colors duration-200',
-      scrolled ? 'border-rule' : 'border-transparent',
+      'sticky top-0 z-100 border-b transition-colors duration-200',
+      // Clear until something slides under it, so the folds run to the top edge.
+      scrolled ? 'bg-bg/92 border-rule backdrop-blur-sm' : 'border-transparent',
     ]"
   >
     <div

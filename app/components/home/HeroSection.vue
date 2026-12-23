@@ -30,18 +30,21 @@ const currently = [
 </script>
 
 <template>
-  <section class="shell pt-12 sm:pt-16 lg:pt-20">
-    <p :style="rise(0)" class="label mb-6 sm:mb-8">
-      Full-stack developer · Slovakia
-    </p>
+  <section class="shell relative pt-12 sm:pt-16 lg:pt-10">
+    <!-- On wide screens this is as tall as the tower standing beside it. -->
+    <div class="mb-10 flex flex-col justify-end sm:mb-12 lg:min-h-[21rem]">
+      <p :style="rise(0)" class="label mb-6 sm:mb-8">
+        Full-stack developer · Slovakia
+      </p>
 
-    <h1
-      :style="rise(1)"
-      class="mb-10 max-w-[46rem] text-[clamp(2.75rem,8.5vw,6rem)] leading-[0.98] sm:mb-12"
-    >
-      I build for the web,<br class="hidden sm:block" />
-      front to back<span class="text-primary">.</span>
-    </h1>
+      <h1
+        :style="rise(1)"
+        class="max-w-[46rem] text-[clamp(2.75rem,8.5vw,6rem)] leading-[0.98]"
+      >
+        I build for the web,<br class="hidden sm:block" />
+        front to back<span class="text-primary">.</span>
+      </h1>
+    </div>
 
     <div
       class="grid gap-10 sm:gap-12 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:gap-20"
@@ -92,5 +95,32 @@ const currently = [
         </ul>
       </aside>
     </div>
+
+    <HomeLifeTower class="hero-tower" />
   </section>
 </template>
+
+<style scoped>
+.hero-tower {
+  margin-top: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-tower {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    width: 17rem;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-tower {
+    /* Lines up with the text of the right rail below it. */
+    right: auto;
+    left: 44rem;
+    width: 21rem;
+  }
+}
+</style>

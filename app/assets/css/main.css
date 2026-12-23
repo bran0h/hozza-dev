@@ -27,6 +27,9 @@ html.light {
   /* Game-of-Life field: rgb triplet + its ceiling opacity, read by AppLife. */
   --life-ink: 26 25 22;
   --life-alpha: 0.055;
+
+  /* How deep the folds in the page are; also read by three/paper. */
+  --crease-alpha: 0.75;
 }
 
 html.dark {
@@ -41,6 +44,7 @@ html.dark {
   --border-strong: rgba(236, 232, 222, 0.36);
   --life-ink: 236 232 222;
   --life-alpha: 0.075;
+  --crease-alpha: 0.4;
 }
 
 /* ── Base ────────────────────────────────────────────────────────────────── */
@@ -59,6 +63,7 @@ html {
 }
 
 body {
+  position: relative;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
@@ -71,6 +76,23 @@ body {
   font-feature-settings:
     "kern" 1,
     "liga" 1;
+}
+
+/* The page was a crumpled sheet once, and the folds never quite come out. One
+   screenful per copy, scrolling with the content. Baked by scripts/bake-paper. */
+.creases {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--crease-alpha);
+  background: url("/paper/wide.webp") 0 0 / 100% 100svh repeat-y;
+}
+
+@media (max-aspect-ratio: 9/10) {
+  .creases {
+    background-image: url("/paper/tall.webp");
+  }
 }
 
 h1,
